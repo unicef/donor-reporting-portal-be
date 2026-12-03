@@ -19,3 +19,9 @@ POST_OFFICE = {
     "DEFAULT_PRIORITY": "now",
     "BACKENDS": {"default": "donor_reporting_portal.apps.core.mail.DRPCeleryEmailBackend"},
 }
+
+# post_office caches EmailTemplate model instances. The default cache uses the
+# JSON serializer, which cannot serialize model instances, so template lookup
+# raises TypeError and unicef_notification silently drops the email. Templates
+# are cheap to load, so disable that cache instead of failing every send.
+POST_OFFICE_TEMPLATE_CACHE = False
