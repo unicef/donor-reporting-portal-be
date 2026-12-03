@@ -1,9 +1,9 @@
 import hashlib
 import json
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 
 from django.core.cache import cache
-from redis.exceptions import LockNotOwnedError
+from redis.exceptions import LockError
 
 DEFAULT_TIMEOUT = 300
 GENERATION_KEY = "drp:gen:{namespace}"
@@ -34,11 +34,19 @@ def cache_lock(key, timeout=60, blocking_timeout=5):
         return
     acquired = lock(key, timeout=timeout, blocking_timeout=blocking_timeout)
     try:
-        with acquired:
-            yield
-    except LockNotOwnedError:
-        # The lock expired or was taken over; do not release another worker's lock.
-        pass
+        acquired.__enter__()
+    except LockError:
+        # Locking is best-effort. If the lock is contended, continue without it
+        # instead of failing the caller; cache correctness is unaffected.
+        yield
+        return
+
+    try:
+        yield
+    finally:
+        # The lock expired while we held it; never release another worker's lock.
+        with suppress(LockError):
+            acquired.__exit__(None, None, None)
 
 
 def get_or_compute(key, producer, timeout=DEFAULT_TIMEOUT):
