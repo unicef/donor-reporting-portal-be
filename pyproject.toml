@@ -46,11 +46,11 @@ dependencies = [
   "sharepoint-rest-api",
   "social-auth-app-django",
   "social-auth-core",
+  "unicef-api-gateway-sync",
   "unicef-djangolib",
   "unicef-notification",
   "unicef-realm",
   "unicef-security",
-  "unicef-vision",
   "uwsgi",
 ]
 

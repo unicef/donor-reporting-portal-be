@@ -4,7 +4,7 @@ from .cors import *  # noqa
 from .drp import *  # noqa
 from .mail import *  # noqa
 from .impersonate import *  # noqa
-from .insight import *  # noqa
+from .api_gateway import *  # noqa
 from .jwt import *  # noqa
 from .log import *  # noqa
 from .matomo import *  # noqa

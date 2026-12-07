@@ -1,8 +1,10 @@
 import logging
 from datetime import datetime
 
+from django.db import transaction
+
 from unicef_realm.models import BusinessArea
-from unicef_vision.synchronizers import VisionDataSynchronizer
+from unicef_api_gateway_sync.synchronizers import ApiGatewayDataSynchronizer
 
 from .models import Donor, ExternalGrant, Grant, SecondaryDonor, Theme
 
@@ -21,8 +23,8 @@ def get_type(record):
     return Grant.STANDARD
 
 
-class GrantSynchronizer(VisionDataSynchronizer):
-    ENDPOINT = "dsgrants"
+class GrantSynchronizer(ApiGatewayDataSynchronizer):
+    ENDPOINT = "data/bi/v1/dsgrants"
     GLOBAL_CALL = True
     REQUIRED_KEYS = (
         "DONOR_CODE",
@@ -35,10 +37,20 @@ class GrantSynchronizer(VisionDataSynchronizer):
 
     def _save_records(self, records):
         processed = 0
+        skipped = []
         filtered_records = self._filter_records(records)
         for partner in filtered_records:
-            processed += self._item_save(partner)
-        return processed
+            try:
+                with transaction.atomic():
+                    result = self._item_save(partner)
+                if result and result > 0:
+                    processed += result
+            except Exception:
+                ref = partner.get("GRANT_REF")
+                logger.exception("Failed to sync grant %s", ref)
+                skipped.append(str(ref))
+        details = f"skipped grants ({len(skipped)}): {', '.join(skipped)}" if skipped else ""
+        return {"processed": processed, "details": details[:2048]}
 
     def _filter_records(self, records):
         return [rec for rec in records if all(key in rec for key in self.REQUIRED_KEYS)]

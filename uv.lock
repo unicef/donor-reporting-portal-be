@@ -945,11 +945,11 @@ dependencies = [
     { name = "sharepoint-rest-api" },
     { name = "social-auth-app-django" },
     { name = "social-auth-core" },
+    { name = "unicef-api-gateway-sync" },
     { name = "unicef-djangolib" },
     { name = "unicef-notification" },
     { name = "unicef-realm" },
     { name = "unicef-security" },
-    { name = "unicef-vision" },
     { name = "uwsgi" },
 ]
 
@@ -1035,11 +1035,11 @@ requires-dist = [
     { name = "sharepoint-rest-api" },
     { name = "social-auth-app-django" },
     { name = "social-auth-core" },
+    { name = "unicef-api-gateway-sync" },
     { name = "unicef-djangolib" },
     { name = "unicef-notification" },
     { name = "unicef-realm" },
     { name = "unicef-security" },
-    { name = "unicef-vision" },
     { name = "uwsgi" },
 ]
 
@@ -2837,6 +2837,19 @@ wheels = [
 ]
 
 [[package]]
+name = "unicef-api-gateway-sync"
+version = "1.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/17/a2/fa1dbdf350fc8a5823a18344516402fe87e495e4c364950faea3e1bf9323/unicef_api_gateway_sync-1.1.1.tar.gz", hash = "sha256:7f9824873cbb2c7dd72285bf51e1b99253b2bc62fe11236acfdb586f3f9b80cc", size = 7655, upload-time = "2026-12-07T22:36:37.698Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cd/b3/b11540946ae46fa05f5fca28e2f5dbcdf96da8cb670c50efe41cab14fbcc/unicef_api_gateway_sync-1.1.1-py3-none-any.whl", hash = "sha256:782fc407da9e6a041c2c55e23bbd4a92a3691ce7802593c37d91eebd172238bf", size = 11630, upload-time = "2026-12-07T22:36:36.693Z" },
+]
+
+[[package]]
 name = "unicef-djangolib"
 version = "0.7"
 source = { registry = "https://pypi.org/simple" }
@@ -2903,19 +2916,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/cf/36/aa28ebb95e58ebb4a1e71a8a8091da259101eb67feb8df4517912835f28b/unicef_security-1.12.2.tar.gz", hash = "sha256:4b6214bc8aa52d74f236ac3a3815bae32d167ff7c36b05c02775a167d45e0a1e", size = 14540, upload-time = "2026-12-03T12:33:28.222Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/98/fd/64815dbf207ced9434f523fad35e6141cfd2e62abe2e3b9d6468c0852d58/unicef_security-1.12.2-py2.py3-none-any.whl", hash = "sha256:d9ed8c0bb5cb3a482fdd91d01cf5b9a828e97727bfc035242d9d77ee118ebfad", size = 23498, upload-time = "2026-12-03T12:33:27.175Z" },
-]
-
-[[package]]
-name = "unicef-vision"
-version = "0.7"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django" },
-    { name = "requests" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ad/3a/b77253fe0cc52af6be8fbf22e039398d82af3d8aff60a925ca71d1ceedcd/unicef_vision-0.7.tar.gz", hash = "sha256:99381d6715a844cbf26fa3193b46833800492fc878417c12adf755f258e74e90", size = 7351, upload-time = "2026-12-07T06:58:43.288Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/7b/9a/f83b4d8015ad517c16087054ee33ad9a3eb0f7ed15a7aa36719a22b701e4/unicef_vision-0.7-py3-none-any.whl", hash = "sha256:0aa706b6be7409f7fec902b243afae8ad344426f4efa8e3688f64a7512da878a", size = 10982, upload-time = "2026-12-07T06:58:42.332Z" },
 ]
 
 [[package]]
