@@ -5,7 +5,7 @@
         "Vary": "Accept, origin, Cookie",
         "Allow": "GET",
         "X-Frame-Options": "DENY",
-        "Content-Length": "266",
+        "Content-Length": "286",
         "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "same-origin",
         "Cross-Origin-Opener-Policy": "same-origin"
@@ -25,7 +25,8 @@
             "gavi": null,
             "gavi_soa": null
         },
-        "gavi_donor_code": "I49928"
+        "gavi_donor_code": "I49928",
+        "banner_message": ""
     },
     "content_type": "application/json"
 }
