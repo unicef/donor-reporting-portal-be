@@ -1,5 +1,6 @@
 from .cache import *  # noqa
 from .celery import *  # noqa
+from .constance import *  # noqa
 from .cors import *  # noqa
 from .drp import *  # noqa
 from .mail import *  # noqa

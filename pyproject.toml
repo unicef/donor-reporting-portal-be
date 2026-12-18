@@ -23,6 +23,7 @@ dependencies = [
   "django-celery-beat",
   "django-celery-email",
   "django-celery-results",
+  "django-constance",
   "django-cors-headers",
   "django-debug-toolbar",
   "django-environ",
