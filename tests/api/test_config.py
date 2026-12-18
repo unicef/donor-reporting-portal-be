@@ -9,6 +9,7 @@ from api_checker import LastModifiedRecorder
 from freezegun import freeze_time
 
 from factories import UserFactory
+from donor_reporting_portal.libs.cache import bump_generation
 
 
 ALL_NULL_SOURCE_IDS = {
@@ -36,6 +37,22 @@ def test_api_metadata_static(request, django_app):
 @contract(LastModifiedRecorder)
 def test_api_config(request, django_app):
     return reverse("api:config-list")
+
+
+@pytest.mark.django_db
+@override_settings(DRP_SOURCE_IDS=ALL_NULL_SOURCE_IDS)
+def test_api_config_includes_banner_message(override_config):
+    user = UserFactory()
+    client = APIClient()
+    client.force_authenticate(user)
+    url = reverse("api:config-list")
+
+    with override_config(BANNER_MESSAGE="Scheduled maintenance"):
+        bump_generation("config")
+        response = client.get(url)
+
+    assert response.status_code == 200
+    assert response.data["banner_message"] == "Scheduled maintenance"
 
 
 @pytest.mark.django_db

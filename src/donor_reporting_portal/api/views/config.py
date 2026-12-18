@@ -1,5 +1,6 @@
 from django.conf import settings
 
+from constance import config
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -23,6 +24,7 @@ class ConfigAPIView(APIView):
                 },
                 "source_id": settings.DRP_SOURCE_IDS,
                 "gavi_donor_code": settings.GAVI_DONOR_CODE,
+                "banner_message": config.BANNER_MESSAGE,
             },
             timeout=None,
         )
