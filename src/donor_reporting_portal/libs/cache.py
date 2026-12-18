@@ -86,3 +86,8 @@ def register_cache_signals():
             action.connect(invalidate("reference"), sender=model, weak=False)
     for action in (signals.post_save, signals.post_delete):
         action.connect(invalidate("source_filters"), sender=SourceId, weak=False)
+
+    from constance.models import Constance  # noqa: PLC0415
+
+    for action in (signals.post_save, signals.post_delete):
+        action.connect(invalidate("config"), sender=Constance, weak=False)

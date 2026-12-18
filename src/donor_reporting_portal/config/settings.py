@@ -15,6 +15,7 @@ DEBUG = env.bool("DEBUG")
 DATABASES = {"default": env.db(default="psql://postgres:pass@db:5432/postgres")}
 
 INSTALLED_APPS = (
+    "constance",
     "donor_reporting_portal.apps.core",
     "donor_reporting_portal.apps.report_metadata",
     "donor_reporting_portal.apps.roles",
@@ -43,7 +44,8 @@ INSTALLED_APPS = (
     "admin_extra_buttons",
     "adminactions",
     "rest_framework_social_oauth2",
-    "unicef_vision.vision",
+    "unicef_api_gateway_sync",
+    "unicef_api_gateway_sync.log",
     "post_office",
     "unicef_notification",
     "impersonate",

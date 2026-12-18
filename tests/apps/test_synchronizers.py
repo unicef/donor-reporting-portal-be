@@ -1,4 +1,6 @@
+import logging
 from pathlib import Path
+from unittest import mock
 
 from django.test.utils import override_settings
 
@@ -10,7 +12,11 @@ from donor_reporting_portal.apps.report_metadata.synchronizers import GrantSynch
 
 
 @pytest.mark.django_db
-@override_settings(INSIGHT_URL="http://invalid_vision_url")
+@override_settings(UNICEF_API_GATEWAY_URL="http://invalid_api_gateway_url")
+@mock.patch(
+    "unicef_api_gateway_sync.client.ApiGatewayClient.get_access_token",
+    new=mock.Mock(return_value=None),
+)
 @VCR.use_cassette(str(Path(__file__).parent / "vcr_cassettes/test_grant_sync.yml"))
 def test_grant_sync():
     assert Donor.objects.count() == 0
@@ -66,3 +72,26 @@ def test_item_save_with_secondary_donors():
     assert SecondaryDonor.objects.filter(code="SD2", name="Secondary Two").exists()
     grant = Grant.objects.get(code="GRANT-002")
     assert grant.secondarydonor_set.count() == 2
+
+
+def test_save_records_continues_on_error(caplog):
+    records = [
+        {"DONOR_CODE": "D1", "DONOR_NAME": "Donor 1", "GRANT_REF": "GRANT-BAD"},
+        {"DONOR_CODE": "D2", "DONOR_NAME": "Donor 2", "GRANT_REF": "GRANT-GOOD"},
+    ]
+    synchronizer = GrantSynchronizer()
+
+    def side_effect(record):
+        if record["GRANT_REF"] == "GRANT-BAD":
+            raise ValueError("boom")
+        return 1
+
+    atomic = mock.MagicMock()
+    atomic.return_value.__enter__.return_value = None
+    with mock.patch("donor_reporting_portal.apps.report_metadata.synchronizers.transaction.atomic", atomic):
+        with mock.patch.object(GrantSynchronizer, "_item_save", side_effect=side_effect):
+            with caplog.at_level(logging.ERROR):
+                processed = synchronizer._save_records(records)
+
+    assert processed == {"processed": 1, "details": "skipped grants (1): GRANT-BAD"}
+    assert "Failed to sync grant GRANT-BAD" in caplog.text
